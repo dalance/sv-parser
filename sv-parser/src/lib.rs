@@ -198,6 +198,18 @@ pub fn parse_sv<T: AsRef<Path>, U: AsRef<Path>, V: BuildHasher>(
     parse_sv_pp(text, defines, allow_incomplete)
 }
 
+/// Parse SystemVerilog text that has already been preprocessed.
+///
+/// Pass the `text` and `defines` returned by [`preprocess`] or
+/// [`preprocess_str`] when you need to run preprocessing separately.
+/// This function does not expand macros or resolve includes; it returns
+/// the supplied macro definitions unchanged alongside the syntax tree.
+/// Preprocessed source locations are retained for mapping parse errors
+/// back to their original file and byte offset when available.
+/// Set `allow_incomplete` to use the parser that permits partial input.
+///
+/// For ordinary input, use [`parse_sv`] for a file or [`parse_sv_str`]
+/// for an in-memory string to preprocess and parse in one call.
 pub fn parse_sv_pp(
     text: PreprocessedText,
     defines: Defines,
